@@ -1,17 +1,22 @@
+require("dotenv").config();
 const fs = require("fs");
 const { Sequelize } = require('sequelize');
 
 // Configuração da conexão com o banco de dados
-const sequelize = new Sequelize('nodesequelize', 'avnadmin', 'AVNS_WSTzPtBNwONY6OISuuM', {
-  host: 'mysql-ac3cb6e-germinare-7654.k.aivencloud.com',
-  port: 27370,
-  dialect: 'mysql',
-  dialectOptions: {
-    ssl: {
-      ca: fs.readFileSync("./certs/ca.pem"),
+const sequelize = new Sequelize(
+  process.env.DB_NAME,
+  process.env.DB_USER,
+  process.env.DB_PASS,
+  {
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    dialect: "mysql",
+    dialectOptions: {
+      ssl: {
+        ca: fs.readFileSync("./certs/ca.pem"),
+      },
     },
-  },
-  logging: console.log, // Mostra as queries SQL no console
+    logging: console.log, // Mostra as queries SQL no console
   define: {
     timestamps: true, // Adiciona createdAt e updatedAt automaticamente
     underscored: false, // Usa camelCase ao invés de snake_case
@@ -22,7 +27,8 @@ const sequelize = new Sequelize('nodesequelize', 'avnadmin', 'AVNS_WSTzPtBNwONY6
     acquire: 30000, // Tempo máximo para obter conexão (30s)
     idle: 10000, // Tempo máximo que uma conexão pode ficar inativa (10s)
   },
-});
+  }
+);
 
 // Função para testar a conexão
 async function testConnection() {
